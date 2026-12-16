@@ -2,11 +2,11 @@
 
 掀开雄安的路面，水、电和热从哪里经过？这张互动剖面把三座舱室放在一起，带你走进地下综合管廊。
 
-**[下载离线体验包，约 23 MB](https://github.com/tong0904/beneath-xiongan/archive/refs/heads/offline.zip)**　·　[单个 HTML 文件，约 30 MB](https://github.com/tong0904/beneath-xiongan/blob/offline/beneath-xiongan.html)　·　[资料与出处](SOURCES.md)
+**[在线体验《雄安之下》](https://tong0904.github.io/beneath-xiongan/)**　·　[下载离线体验包，约 23 MB](https://github.com/tong0904/beneath-xiongan/archive/refs/heads/offline.zip)　·　[单个 HTML 文件，约 30 MB](https://github.com/tong0904/beneath-xiongan/blob/offline/beneath-xiongan.html)　·　[资料与出处](SOURCES.md)
 
-![上方是三塔街景，下方可打开电力舱、水信舱、能源舱和巡检机器狗的讲解](preview.jpg)
+[![上方是三塔街景，下方可打开电力舱、水信舱、能源舱和巡检机器狗的讲解](preview.jpg)](https://tong0904.github.io/beneath-xiongan/)
 
-## 打开就能看
+## 离线体验
 
 下载上方的离线体验包，解压后用浏览器打开里面唯一的文件 `beneath-xiongan.html`。也可以从单个 HTML 文件页面点击下载图标直接保存。插图、讲解、72 秒短片和音乐都在文件里。无需账号或安装程序，离线也能看。只有点进原始报道时需要联网。
 
@@ -30,3 +30,5 @@
 ```sh
 python3 build.py site beneath-xiongan.html
 ```
+
+公开网站从 `gh-pages` 分支的根目录发布。修改 `main` 分支中的 `site/` 后，需将该目录下的内容同步到 `gh-pages` 才会更新网站。
