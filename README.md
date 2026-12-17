@@ -4,6 +4,10 @@
 
 **[在线体验《雄安之下》](https://tong0904.github.io/beneath-xiongan/)**　·　[下载离线体验包，约 23 MB](https://github.com/tong0904/beneath-xiongan/archive/refs/heads/offline.zip)　·　[单个 HTML 文件，约 30 MB](https://github.com/tong0904/beneath-xiongan/blob/offline/beneath-xiongan.html)　·　[资料与出处](SOURCES.md)
 
+**[第二期《地下的星空》](https://tong0904.github.io/beneath-xiongan/stars-below/)**　·　[第二期互动网页源码](site/stars-below/)
+
+在雄安容东的地下车库，北斗怎么帮你找到车？看一段 72 秒的有声短片，再试试两轮寻车挑战。
+
 [![上方是三塔街景，下方可打开电力舱、水信舱、能源舱和巡检机器狗的讲解](preview.jpg)](https://tong0904.github.io/beneath-xiongan/)
 
 ## 离线体验

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>地下的星空 · 看不见的雄安 第二期</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="看不见天空，北斗如何在地下帮你找到车？跟着信号，从太空走进雄安容东的地下车库，再亲自来一场寻车挑战。">
+<meta name="theme-color" content="#071422">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 4q0-2 2-1l13 8q1.5 1 0 2L8 21q-2 1-2-1Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+ <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V4M4 12l8-8 8 8"/></symbol>
+ <symbol id="next" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+ <symbol id="jump" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M2 5q5-2 10 1 5-3 10-1v15q-5-2-10 1-5-3-10-1ZM12 6v15"/></symbol>
+ <symbol id="route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="3"/><path d="M8 18h10a2.5 2.5 0 0 0 0-5H6a2.5 2.5 0 0 1 0-5h5"/><path d="M14 5.7a3.9 3.9 0 1 1 7.8 0q0 2-3.9 6-3.9-4-3.9-6Z"/><circle cx="17.9" cy="5.7" r=".6"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 6v12M16 6v12" stroke-width="3"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 16 0q0 4-8 12-8-8-8-12Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+ <symbol id="restart" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1.2 7M3 4v7h7"/></symbol>
+ <symbol id="signal" viewBox="0 0 24 24"><path d="M9 13a4 4 0 1 1 6 0M6 16a8 8 0 1 1 12 0M12 10v11m-4 0h8"/><circle cx="12" cy="10" r="1"/></symbol>
+ <symbol id="dome" viewBox="0 0 24 24"><path d="M3 4h18m-16 0v4h14V4M8 8q0 5 4 5t4-5M7.4 14a7 7 0 0 0 9.2 0M4 17a11 11 0 0 0 16 0"/></symbol>
+ <symbol id="unit" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="5" rx="1"/><rect x="2" y="14" width="20" height="5" rx="1"/><path d="M6 7.5h.5m3 0h.5m-4 9h.5m3 0h.5"/></symbol>
+ <symbol id="orbit" viewBox="0 0 24 24"><path d="m8 11 5-5 5 5-5 5Zm2-4L5 2 2 5l5 5Zm4 10 5 5 3-3-5-5ZM6 13q0 5 5 5M2 13q0 9 9 9"/></symbol>
+</svg>
+<main>
+ <section class="sky" aria-labelledby="title">
+  <canvas id="firmament" aria-hidden="true"></canvas>
+  <div class="craft" aria-hidden="true"><canvas id="probe"></canvas></div>
+  <header>
+   <div class="brand"><img src="mark.svg" alt="">看不见的雄安<span>第 02 期</span></div>
+   <button id="refs"><svg><use href="#book"/></svg>资料来源</button>
+  </header>
+  <div class="heading">
+   <h1 id="title">地下的星空</h1>
+   <p>看不见天空，北斗怎么帮你找到车？</p>
+   <div class="actions">
+    <button class="primary" id="watch"><svg><use href="#play"/></svg>播放短片<time>01:12</time></button>
+    <button class="secondary" id="challenge"><svg><use href="#route"/></svg>寻车挑战</button>
+   </div>
+  </div>
+ </section>
+ <section class="underground" aria-label="点选信号路径中的任意一站，打开原理讲解">
+  <img class="scene" src="media/panorama.jpg" alt="车库顶棚的天线如繁星般亮起，三维艺术示意" fetchpriority="high">
+  <div class="path">
+   <div class="label"><span>跟着信号去地下</span><small>点选站点，查看原理</small></div>
+   <div class="stations" id="stations"></div>
+  </div>
+  <footer>
+   <button id="story"><svg><use href="#pin"/></svg>雄安 · 容东片区<span>三维示意</span></button>
+   <a href="https://tong0904.github.io/beneath-xiongan/" target="_blank" rel="noopener noreferrer">上期 · 雄安之下<svg><use href="#jump"/></svg></a>
+  </footer>
+ </section>
+</main>
+<dialog id="cinema" aria-labelledby="filmTitle">
+ <div class="theater">
+  <video id="movie" playsinline controls preload="none" poster="media/poster.jpg" aria-label="地下的星空，72 秒，内嵌中文字幕" src="media/film.mp4"></video>
+  <div class="program">
+   <h2 id="filmTitle">地下的星空</h2>
+   <p class="quiet">选择章节，跳转播放</p>
+   <div id="chapters"></div>
+   <button class="primary" id="explain"><svg><use href="#book"/></svg><span>查看本段讲解</span></button>
+   <p id="error" hidden>短片未能加载，请使用支持 MP4 的浏览器打开完整文件。</p>
+  </div>
+ </div>
+ <button class="close" aria-label="关闭短片"><svg><use href="#close"/></svg></button>
+</dialog>
+<dialog id="lesson" aria-labelledby="topic">
+ <article>
+  <div class="banner"><img id="still" alt=""><span id="overline"></span><h2 id="topic"></h2></div>
+  <div class="copy">
+   <div id="tabs"></div>
+   <div id="facts"></div>
+   <div class="learn"><button id="clip" class="secondary"><svg><use href="#play"/></svg><span>观看片段</span></button><button id="further"><span>下一站</span><svg><use href="#next"/></svg></button></div>
+  </div>
+ </article>
+ <button class="close" aria-label="关闭讲解"><svg><use href="#close"/></svg></button>
+</dialog>
+<dialog id="library" aria-labelledby="sources">
+ <article class="copy">
+  <h2 id="sources">资料来源</h2>
+  <p class="quiet">点开标题可联网查看原文。画面取材于雄安容东片区的公开案例。</p>
+  <div id="books"></div>
+  <p class="note">旁白由 AI 合成，配乐《星河来信》为本期原创。发光的信号、车库里的星空和卫星轨迹都是原理示意。车辆、建筑与地下路线为创作设计，比例有所调整。挑战中的路径、定位和成绩均由本地模拟，不读取你的实际位置，也不用于实地导航。</p>
+ </article>
+ <button class="close" aria-label="关闭资料来源"><svg><use href="#close"/></svg></button>
+</dialog>
+<dialog id="game" aria-label="地下车库寻车挑战">
+ <div class="gamebox">
+  <div id="dash">
+   <div><small id="round">第一轮 · 自主寻车</small><strong>目标 B 区 141 号</strong></div>
+   <output id="clock">0.0 秒</output>
+   <button id="reset" title="重新开始" aria-label="重新开始"><svg><use href="#restart"/></svg></button>
+   <button id="stop" title="暂停" aria-label="暂停"><svg><use href="#pause"/></svg></button>
+   <button class="close" aria-label="关闭挑战"><svg><use href="#close"/></svg></button>
+  </div>
+  <div id="garage">
+   <canvas id="board" tabindex="0" role="img" aria-label="立体车库模拟。从蓝色定位点出发，用上下左右按钮移动，找到 B 区 141 号车位。"></canvas>
+   <div class="status"><span id="where"></span><span id="steps"></span></div>
+   <div id="instruction" aria-live="polite"></div>
+  </div>
+  <div id="panel">
+   <div class="keys">
+    <button data-key="left" aria-label="向左"><svg><use href="#up"/></svg></button>
+    <button data-key="up" aria-label="向上"><svg><use href="#up"/></svg></button>
+    <button data-key="down" aria-label="向下"><svg><use href="#up"/></svg></button>
+    <button data-key="right" aria-label="向右"><svg><use href="#up"/></svg></button>
+   </div>
+   <div class="help">点按箭头或使用键盘方向键移动</div>
+  </div>
+  <div id="curtain">
+   <section aria-live="polite">
+    <span id="level"></span>
+    <h2 id="prompt"></h2>
+    <div id="result"></div>
+    <button id="go" class="primary"></button>
+    <button id="extra" hidden></button>
+   </section>
+  </div>
+ </div>
+</dialog>
+<noscript>请用启用 JavaScript 的浏览器打开，查看影片和互动讲解。</noscript>
+<script src="sky.js"></script>
+<script src="atlas.js"></script>
+<script src="garage.js"></script>
+</body>
+</html>
